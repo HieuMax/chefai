@@ -22,4 +22,8 @@ data class Recipe(
     val difficulty: RecipeDifficulty? = null,
     /** Diets this recipe satisfies. Empty means it is not known to suit any restriction. */
     val suitableDiets: Set<DietaryPreference> = emptySet(),
+    /** Meal categories (F03). Empty means the recipe appears in no category. */
+    val categories: Set<RecipeCategory> = emptySet(),
+    /** Editorial traits used by curated collections (F03). */
+    val tags: Set<RecipeTag> = emptySet(),
 )

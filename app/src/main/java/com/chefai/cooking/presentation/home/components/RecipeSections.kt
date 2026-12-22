@@ -15,18 +15,15 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
 import com.chefai.cooking.R
-import com.chefai.cooking.base.presentation.component.PrimaryButton
 import com.chefai.cooking.base.presentation.component.RecipeCard
 import com.chefai.cooking.base.presentation.component.RecipeCardPlaceholder
+import com.chefai.cooking.base.presentation.component.SectionTitle
 import com.chefai.cooking.domain.model.recipe.Recipe
 import com.chefai.cooking.ui.theme.ChefAiTheme
 import com.chefai.cooking.ui.theme.Dimensions
@@ -34,16 +31,6 @@ import com.chefai.cooking.ui.theme.Spacing
 
 const val FEATURED_ROW_TAG = "home_featured_row"
 const val HOME_LOADING_TAG = "home_loading"
-
-@Composable
-fun HomeSectionTitle(text: String, modifier: Modifier = Modifier) {
-    Text(
-        text = text,
-        style = MaterialTheme.typography.headlineSmall,
-        color = MaterialTheme.colorScheme.onBackground,
-        modifier = modifier.semantics { heading() },
-    )
-}
 
 /** Featured recipes as a horizontal carousel at every width (F02 §4.4). */
 @Composable
@@ -53,7 +40,7 @@ fun FeaturedRecipeSection(
     modifier: Modifier = Modifier,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.spacing3), modifier = modifier) {
-        HomeSectionTitle(stringResource(R.string.home_featured_title))
+        SectionTitle(stringResource(R.string.home_featured_title))
         LazyRow(
             horizontalArrangement = Arrangement.spacedBy(Spacing.spacing4),
             modifier = Modifier
@@ -80,7 +67,7 @@ fun LazyGridScope.recommendedRecipeSection(
     onRecipeClick: (String) -> Unit,
 ) {
     item(key = "recommended_title", span = { GridItemSpan(maxLineSpan) }, contentType = "title") {
-        HomeSectionTitle(stringResource(R.string.home_recommended_title))
+        SectionTitle(stringResource(R.string.home_recommended_title))
     }
     if (recipes.isEmpty()) {
         item(key = "recommended_none", span = { GridItemSpan(maxLineSpan) }) {
@@ -110,7 +97,7 @@ fun LazyGridScope.homeLoadingSection(columns: Int) {
                 .testTag(HOME_LOADING_TAG)
                 .semantics(mergeDescendants = true) { contentDescription = description },
         ) {
-            HomeSectionTitle(stringResource(R.string.home_featured_title))
+            SectionTitle(stringResource(R.string.home_featured_title))
             Row(
                 horizontalArrangement = Arrangement.spacedBy(Spacing.spacing4),
                 // Unbounded width so the fixed-width skeletons keep their size; overflow is clipped.
@@ -125,42 +112,10 @@ fun LazyGridScope.homeLoadingSection(columns: Int) {
         }
     }
     item(key = "loading_recommended_title", span = { GridItemSpan(maxLineSpan) }) {
-        HomeSectionTitle(stringResource(R.string.home_recommended_title))
+        SectionTitle(stringResource(R.string.home_recommended_title))
     }
     items(count = columns * 2, key = { "loading_recommended_$it" }) {
         RecipeCardPlaceholder()
-    }
-}
-
-/** Friendly full-width message for the Empty and Error states, with an optional action. */
-@Composable
-fun HomeMessage(
-    title: String,
-    description: String,
-    modifier: Modifier = Modifier,
-    actionText: String? = null,
-    onAction: (() -> Unit)? = null,
-) {
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(Spacing.spacing2),
-        modifier = modifier.fillMaxWidth(),
-    ) {
-        Text(
-            text = title,
-            style = MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.onBackground,
-            textAlign = TextAlign.Center,
-        )
-        Text(
-            text = description,
-            style = MaterialTheme.typography.bodyMedium,
-            color = ChefAiTheme.extendedColors.textSecondary,
-            textAlign = TextAlign.Center,
-        )
-        if (actionText != null && onAction != null) {
-            PrimaryButton(text = actionText, onClick = onAction)
-        }
     }
 }
 

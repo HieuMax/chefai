@@ -1,4 +1,4 @@
-package com.chefai.cooking.presentation.home.components
+package com.chefai.cooking.base.presentation.component
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -22,18 +22,20 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import com.chefai.cooking.R
-import com.chefai.cooking.base.presentation.component.PrimaryButton
 import com.chefai.cooking.ui.theme.ChefAiShapes
 import com.chefai.cooking.ui.theme.ChefAiTheme
 import com.chefai.cooking.ui.theme.Dimensions
 import com.chefai.cooking.ui.theme.Spacing
 
 /**
- * The most prominent action on Home (F02 §4.3): title, description and the Generate Recipe CTA.
- * Stacked with a full-width button on narrow widths; button beside the text when [wide].
+ * AI Recipe Generator entry point (F02 §4.3, F03 §4.4): title, description and the Generate Recipe
+ * CTA. Each screen supplies its own copy. Stacked with a full-width button on narrow widths;
+ * button beside the text when [wide].
  */
 @Composable
 fun AiGeneratorBanner(
+    title: String,
+    description: String,
     onGenerateClick: () -> Unit,
     wide: Boolean,
     modifier: Modifier = Modifier,
@@ -50,12 +52,12 @@ fun AiGeneratorBanner(
                 horizontalArrangement = Arrangement.spacedBy(Spacing.spacing6),
                 modifier = padding,
             ) {
-                BannerText(Modifier.weight(1f))
+                BannerText(title, description, Modifier.weight(1f))
                 GenerateButton(onGenerateClick)
             }
         } else {
             Column(verticalArrangement = Arrangement.spacedBy(Spacing.spacing4), modifier = padding) {
-                BannerText()
+                BannerText(title, description)
                 GenerateButton(onGenerateClick, Modifier.fillMaxWidth())
             }
         }
@@ -63,7 +65,7 @@ fun AiGeneratorBanner(
 }
 
 @Composable
-private fun BannerText(modifier: Modifier = Modifier) {
+private fun BannerText(title: String, description: String, modifier: Modifier = Modifier) {
     Row(
         verticalAlignment = Alignment.Top,
         horizontalArrangement = Arrangement.spacedBy(Spacing.spacing3),
@@ -86,13 +88,13 @@ private fun BannerText(modifier: Modifier = Modifier) {
         }
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.spacing1)) {
             Text(
-                text = stringResource(R.string.home_ai_title),
+                text = title,
                 style = MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.semantics { heading() },
             )
             Text(
-                text = stringResource(R.string.home_ai_description),
+                text = description,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurface,
             )
@@ -103,7 +105,7 @@ private fun BannerText(modifier: Modifier = Modifier) {
 @Composable
 private fun GenerateButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
     PrimaryButton(
-        text = stringResource(R.string.home_ai_cta),
+        text = stringResource(R.string.ai_generator_cta),
         onClick = onClick,
         trailingIcon = painterResource(R.drawable.ic_arrow_right),
         modifier = modifier,

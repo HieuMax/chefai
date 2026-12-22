@@ -52,7 +52,12 @@ class MainNavigationTest {
                         composable<Home> {
                             TextButton(onClick = { navigator.navigate(RecipeDetail("52772")) }) { Text("Home screen") }
                         }
-                        composable<Discover> { Text("Discover screen") }
+                        composable<Discover> {
+                            TextButton(onClick = { navigator.navigate(CategoryRecipes("dinner")) }) { Text("Discover screen") }
+                        }
+                        composable<CategoryRecipes> { entry ->
+                            Text("Category ${entry.toRoute<CategoryRecipes>().categoryId}")
+                        }
                         composable<Saved> { Text("Saved screen") }
                         composable<Profile> { Text("Profile screen") }
                         composable<RecipeDetail> { entry ->
@@ -122,5 +127,18 @@ class MainNavigationTest {
         compose.onNode(hasText("Discover") and hasAnyAncestor(hasTestTag(NAV_RAIL_TAG)), useUnmergedTree = true)
             .performClick()
         compose.onNodeWithText("Discover screen").assertExists()
+    }
+
+    @Test
+    fun categoryListing_fromDiscover_receivesId_andBackReturnsToDiscover() {
+        setApp()
+        bottomBarItem("Discover").performClick()
+        compose.onNodeWithText("Discover screen").performClick()
+        compose.onNodeWithText("Category dinner").assertIsDisplayed()
+        compose.onNodeWithTag(BOTTOM_NAV_TAG).assertDoesNotExist()
+
+        compose.runOnIdle { navigator.back() }
+        compose.onNodeWithText("Discover screen").assertIsDisplayed()
+        compose.onNode(hasText("Discover") and hasAnyAncestor(hasTestTag(BOTTOM_NAV_TAG))).assertIsSelected()
     }
 }

@@ -16,18 +16,18 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.chefai.cooking.R
 import com.chefai.cooking.base.presentation.component.AdaptiveLayout
+import com.chefai.cooking.base.presentation.component.AiGeneratorBanner
+import com.chefai.cooking.base.presentation.component.ContentMessage
+import com.chefai.cooking.base.presentation.component.SearchEntryBar
+import com.chefai.cooking.base.presentation.component.WideBannerMinWidth
+import com.chefai.cooking.base.presentation.component.recipeGridColumns
 import com.chefai.cooking.presentation.base.IBaseEvent
-import com.chefai.cooking.presentation.home.components.AiGeneratorBanner
 import com.chefai.cooking.presentation.home.components.FeaturedRecipeSection
 import com.chefai.cooking.presentation.home.components.HomeHeader
-import com.chefai.cooking.presentation.home.components.HomeMessage
-import com.chefai.cooking.presentation.home.components.HomeSearchBar
 import com.chefai.cooking.presentation.home.components.homeLoadingSection
 import com.chefai.cooking.presentation.home.components.recommendedRecipeSection
 import com.chefai.cooking.ui.theme.Dimensions
@@ -97,10 +97,15 @@ fun HomeContent(
                 HomeHeader(dayPeriod = uiState.dayPeriod, onProfileClick = onProfileClick)
             }
             fullWidthItem("search") {
-                HomeSearchBar(onClick = onSearchClick)
+                SearchEntryBar(onClick = onSearchClick)
             }
             fullWidthItem("ai_generator") {
-                AiGeneratorBanner(onGenerateClick = onGenerateClick, wide = contentWidth >= WIDE_BANNER_MIN_WIDTH)
+                AiGeneratorBanner(
+                    title = stringResource(R.string.home_ai_title),
+                    description = stringResource(R.string.home_ai_description),
+                    onGenerateClick = onGenerateClick,
+                    wide = contentWidth >= WideBannerMinWidth,
+                )
             }
             recipeContent(uiState.content, columns, onRecipeClick, onRetry = { onEvent(HomeEvent.Retry) })
         }
@@ -128,14 +133,14 @@ private fun LazyGridScope.recipeContent(
             recommendedRecipeSection(content.recommended, onRecipeClick)
         }
         HomeContentState.Empty -> fullWidthItem("empty") {
-            HomeMessage(
+            ContentMessage(
                 title = stringResource(R.string.home_empty_title),
                 description = stringResource(R.string.home_empty_description),
                 modifier = Modifier.padding(top = Spacing.spacing8),
             )
         }
         HomeContentState.Error -> fullWidthItem("error") {
-            HomeMessage(
+            ContentMessage(
                 title = stringResource(R.string.home_error_title),
                 description = stringResource(R.string.home_error_description),
                 actionText = stringResource(R.string.action_retry),
@@ -149,16 +154,3 @@ private fun LazyGridScope.recipeContent(
 private fun LazyGridScope.fullWidthItem(key: String, content: @Composable () -> Unit) {
     item(key = key, span = { GridItemSpan(maxLineSpan) }) { content() }
 }
-
-/**
- * Recipe columns from the width actually available to the grid (rail and margins excluded):
- * two on phones and Medium windows, three or four on Expanded windows (UI_SPEC §9, F02 §9).
- */
-internal fun recipeGridColumns(contentWidth: Dp): Int = when {
-    contentWidth < 700.dp -> 2
-    contentWidth < 960.dp -> 3
-    else -> 4
-}
-
-/** Below this content width the AI banner stacks its button under the text. */
-private val WIDE_BANNER_MIN_WIDTH = 560.dp

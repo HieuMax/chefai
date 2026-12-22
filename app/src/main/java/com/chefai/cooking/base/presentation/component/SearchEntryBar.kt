@@ -1,4 +1,4 @@
-package com.chefai.cooking.presentation.home.components
+package com.chefai.cooking.base.presentation.component
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Box
@@ -20,13 +20,13 @@ import com.chefai.cooking.ui.theme.Dimensions
 import com.chefai.cooking.ui.theme.Spacing
 
 /**
- * Search entry point (F02 §4.2). Looks like an input, but is a button that opens Search:
- * Home holds no query and no search logic.
+ * Search entry point (F02 §4.2, F03 §4.1). Looks like an input, but is a button that opens Search:
+ * the calling screen holds no query and no search logic.
  *
  * No search glyph yet: the approved icon set has none (ASSET_CATALOG §4 — reported as missing).
  */
 @Composable
-fun HomeSearchBar(
+fun SearchEntryBar(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -41,7 +41,7 @@ fun HomeSearchBar(
     ) {
         Box(contentAlignment = Alignment.CenterStart, modifier = Modifier.padding(horizontal = Spacing.spacing4)) {
             Text(
-                text = stringResource(R.string.home_search_placeholder),
+                text = stringResource(R.string.search_entry_placeholder),
                 style = MaterialTheme.typography.bodyLarge,
                 color = ChefAiTheme.extendedColors.textSecondary,
                 maxLines = 1,
