@@ -21,6 +21,30 @@ data object OnboardingSteps : AppRoute
 @Serializable
 data object OnboardingCompletion : AppRoute
 
-/** Home (placeholder until F02). */
+/** F02 Home: root of the main app and first top-level destination. */
 @Serializable
 data object Home : AppRoute
+
+/** Top-level tab; placeholder until F03. */
+@Serializable
+data object Discover : AppRoute
+
+/** Top-level tab; placeholder until F08. */
+@Serializable
+data object Saved : AppRoute
+
+/** Top-level tab; placeholder until F14. */
+@Serializable
+data object Profile : AppRoute
+
+/** Opened from the Home search entry; placeholder until F04. */
+@Serializable
+data object Search : AppRoute
+
+/** Opened from the Home AI CTA; placeholder until F06. */
+@Serializable
+data object RecipeGenerator : AppRoute
+
+/** Recipe Detail for [recipeId] (the Recipe Detail navigation contract); placeholder until F05. */
+@Serializable
+data class RecipeDetail(val recipeId: String) : AppRoute

@@ -26,6 +26,7 @@ import androidx.navigation.compose.rememberNavController
 import com.chefai.cooking.R
 import com.chefai.cooking.base.presentation.component.PrimaryButton
 import com.chefai.cooking.base.presentation.navigation.AppNavHost
+import com.chefai.cooking.base.presentation.navigation.AppNavigationScaffold
 import com.chefai.cooking.base.presentation.navigation.Home
 import com.chefai.cooking.base.presentation.navigation.Navigator
 import com.chefai.cooking.base.presentation.navigation.OnboardingGraph
@@ -74,11 +75,16 @@ private fun MainContent(state: MainState, navigator: Navigator, onRetry: () -> U
                 navigator.setNav(navController)
                 onDispose { navigator.clearNav(navController) }
             }
-            AppNavHost(
+            AppNavigationScaffold(
                 navController = navController,
-                navigator = navigator,
-                startDestination = if (state == MainState.Home) Home else OnboardingGraph,
-            )
+                onDestinationSelected = navigator::navigateToTopLevel,
+            ) {
+                AppNavHost(
+                    navController = navController,
+                    navigator = navigator,
+                    startDestination = if (state == MainState.Home) Home else OnboardingGraph,
+                )
+            }
         }
     }
 }

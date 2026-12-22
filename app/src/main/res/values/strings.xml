@@ -68,7 +68,39 @@
     <string name="completion_saving">Saving your preferences</string>
     <string name="completion_error">We couldn\'t save your preferences. Please try again.</string>
 
-    <!-- Home (placeholder until F02) -->
-    <string name="home_placeholder_title">Home</string>
-    <string name="home_placeholder_description">Home is built in F02.</string>
+    <!-- Main navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_discover">Discover</string>
+    <string name="nav_saved">Saved</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- Home -->
+    <string name="home_greeting_morning">Good morning!</string>
+    <string name="home_greeting_afternoon">Good afternoon!</string>
+    <string name="home_greeting_evening">Good evening!</string>
+    <string name="home_subtitle">What would you like to cook today?</string>
+    <string name="home_search_placeholder">Search recipes, ingredients…</string>
+    <string name="home_ai_title">Create with AI</string>
+    <string name="home_ai_description">Turn your ingredients and cravings into delicious recipes.</string>
+    <string name="home_ai_cta">Generate Recipe</string>
+    <string name="home_featured_title">Featured Recipes</string>
+    <string name="home_recommended_title">Recommended for You</string>
+    <string name="home_recommended_none">No recommendations match your dietary preferences yet.</string>
+    <string name="home_loading">Loading recipes</string>
+    <string name="home_empty_title">No recipes yet</string>
+    <string name="home_empty_description">Recipes are currently unavailable. Please check back soon.</string>
+    <string name="home_error_title">We couldn\'t load recipes</string>
+    <string name="home_error_description">Something went wrong. Please try again.</string>
+
+    <!-- Recipe -->
+    <string name="recipe_time_minutes">%1$d min</string>
+    <string name="recipe_difficulty_easy">Easy</string>
+    <string name="recipe_difficulty_medium">Medium</string>
+    <string name="recipe_difficulty_hard">Hard</string>
+
+    <!-- Destinations not built yet -->
+    <string name="placeholder_description">This screen is coming in a later update.</string>
+    <string name="placeholder_search_title">Search</string>
+    <string name="placeholder_generator_title">AI Recipe Generator</string>
+    <string name="placeholder_recipe_detail_title">Recipe Details</string>
 </resources>
