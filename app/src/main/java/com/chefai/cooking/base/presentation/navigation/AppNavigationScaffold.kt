@@ -54,24 +54,27 @@ fun AppNavigationScaffold(
     val selected = TopLevelDestination.entries.firstOrNull { currentDestination.isOn(it) }
 
     AdaptiveLayout(modifier.fillMaxSize()) { info ->
-        when {
-            selected == null -> content()
-            info.widthClass == WindowWidthClass.Compact -> Column(Modifier.fillMaxSize()) {
-                // The bar pads itself for the system bar; screens above it must not pad again.
+        val compact = info.widthClass == WindowWidthClass.Compact
+        val bottomBarDestination = selected?.takeIf { compact }
+        val railDestination = selected?.takeIf { !compact }
+        // A bar pads itself for the system insets it sits against; the screens beside it must not pad again.
+        val consumedInsets = when {
+            bottomBarDestination != null -> WindowInsets.systemBars.only(WindowInsetsSides.Bottom)
+            railDestination != null -> WindowInsets.safeDrawing.only(WindowInsetsSides.Start)
+            else -> WindowInsets(0)
+        }
+        // content() keeps one position in the tree whichever bar is shown (or none), so the NavHost
+        // and its screens' saved UI state (e.g. scroll positions) survive a bar appearing, hiding or
+        // switching: Back from a pushed screen or a width-class change must not rebuild the NavHost.
+        Row(Modifier.fillMaxSize()) {
+            if (railDestination != null) AppNavigationRail(railDestination, onDestinationSelected)
+            Column(Modifier.weight(1f)) {
                 Box(
                     Modifier
                         .weight(1f)
-                        .consumeWindowInsets(WindowInsets.systemBars.only(WindowInsetsSides.Bottom)),
+                        .consumeWindowInsets(consumedInsets),
                 ) { content() }
-                AppBottomBar(selected, onDestinationSelected)
-            }
-            else -> Row(Modifier.fillMaxSize()) {
-                AppNavigationRail(selected, onDestinationSelected)
-                Box(
-                    Modifier
-                        .weight(1f)
-                        .consumeWindowInsets(WindowInsets.safeDrawing.only(WindowInsetsSides.Start)),
-                ) { content() }
+                if (bottomBarDestination != null) AppBottomBar(bottomBarDestination, onDestinationSelected)
             }
         }
     }
