@@ -17,6 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.min
+import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.chefai.cooking.R
 import com.chefai.cooking.base.presentation.component.AdaptiveLayout
@@ -47,6 +48,11 @@ fun HomeScreen(
     modifier: Modifier = Modifier,
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    // Keeps the greeting current while Home is visible (also when returning from another tab or screen).
+    LifecycleStartEffect(viewModel) {
+        viewModel.onEvent(HomeEvent.ScreenStarted)
+        onStopOrDispose { viewModel.onEvent(HomeEvent.ScreenStopped) }
+    }
     HomeContent(
         uiState = uiState,
         onEvent = viewModel::onEvent,
