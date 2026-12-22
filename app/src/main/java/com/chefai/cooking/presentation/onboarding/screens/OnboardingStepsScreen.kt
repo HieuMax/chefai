@@ -85,7 +85,7 @@ fun OnboardingStepsContent(
     }
 
     val back = { onEvent(OnboardingEvent.Back(onLeaveSteps)) }
-    // System Back follows the same order as the Back button; on the first page it pops to Welcome.
+    // System Back follows the same order as the top-left Back arrow; on the first page it pops to Welcome.
     BackHandler(enabled = uiState.currentPage != OnboardingPage.FEATURE_INTRO) { back() }
 
     AdaptiveLayout(
@@ -133,7 +133,6 @@ fun OnboardingStepsContent(
             OnboardingBarContainer {
                 OnboardingNavigationBar(
                     onContinue = { onEvent(OnboardingEvent.Continue(onStepsFinished)) },
-                    onBack = if (uiState.currentPage == OnboardingPage.FEATURE_INTRO) null else back,
                 )
             }
         }
