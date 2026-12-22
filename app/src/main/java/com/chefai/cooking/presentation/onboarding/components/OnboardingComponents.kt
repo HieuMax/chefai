@@ -42,7 +42,6 @@ import androidx.compose.ui.unit.Dp
 import com.chefai.cooking.R
 import com.chefai.cooking.base.presentation.component.ChefAiTextButton
 import com.chefai.cooking.base.presentation.component.PrimaryButton
-import com.chefai.cooking.base.presentation.component.SecondaryButton
 import com.chefai.cooking.base.presentation.component.StepProgressBar
 import com.chefai.cooking.ui.theme.ChefAiShapes
 import com.chefai.cooking.ui.theme.ChefAiTheme
@@ -137,33 +136,23 @@ fun OnboardingHeader(
     }
 }
 
-/** Bottom actions: Continue, plus Back when [onBack] is provided (COMPONENT_GUIDELINE §8). */
+/**
+ * Bottom action: a single full-width Continue (COMPONENT_GUIDELINE §8). Back is the top-left arrow
+ * (plus swipe and system Back), so it is not repeated here.
+ */
 @Composable
 fun OnboardingNavigationBar(
     onContinue: () -> Unit,
-    onBack: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
-    Row(
-        horizontalArrangement = Arrangement.spacedBy(Spacing.spacing3),
+    PrimaryButton(
+        text = stringResource(R.string.action_continue),
+        onClick = onContinue,
+        trailingIcon = painterResource(R.drawable.ic_arrow_right),
         modifier = modifier
             .fillMaxWidth()
             .padding(vertical = Spacing.spacing4),
-    ) {
-        if (onBack != null) {
-            SecondaryButton(
-                text = stringResource(R.string.action_back),
-                onClick = onBack,
-                modifier = Modifier.weight(1f),
-            )
-        }
-        PrimaryButton(
-            text = stringResource(R.string.action_continue),
-            onClick = onContinue,
-            trailingIcon = painterResource(R.drawable.ic_arrow_right),
-            modifier = Modifier.weight(if (onBack != null) 1.6f else 1f),
-        )
-    }
+    )
 }
 
 /** Heading + supporting text used at the top of each onboarding page. */

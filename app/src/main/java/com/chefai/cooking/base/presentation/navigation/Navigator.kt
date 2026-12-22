@@ -35,6 +35,19 @@ class Navigator @Inject constructor() {
         }
     }
 
+    /**
+     * Switches tabs. Home stays the root, so Back from another tab returns to Home and Back from
+     * Home leaves the app. Each tab's state is saved and restored when the user comes back to it.
+     */
+    fun navigateToTopLevel(destination: TopLevelDestination) {
+        val navController = navController ?: return
+        navController.navigate(destination.route) {
+            popUpTo<Home> { saveState = true }
+            launchSingleTop = true
+            restoreState = true
+        }
+    }
+
     fun back() {
         navController?.popBackStack()
     }

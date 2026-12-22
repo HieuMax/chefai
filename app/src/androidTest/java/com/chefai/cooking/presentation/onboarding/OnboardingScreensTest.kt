@@ -5,6 +5,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -83,7 +84,7 @@ class OnboardingScreensTest {
         compose.onNodeWithText("Continue").performClick()
         compose.onNodeWithText("2/3").assertIsDisplayed()
 
-        compose.onNodeWithText("Back").performClick()
+        compose.onNodeWithContentDescription("Back").performClick()
         compose.onNodeWithText("1/3").assertIsDisplayed()
     }
 
@@ -124,7 +125,7 @@ class OnboardingScreensTest {
 
         compose.onNodeWithText("Continue").performClick()
         compose.onNodeWithText("2/3").assertIsDisplayed()
-        compose.onNodeWithText("Back").performClick()
+        compose.onNodeWithContentDescription("Back").performClick()
 
         compose.onNodeWithText("Vegan").assertIsOn()
         compose.onNodeWithText("Vegetarian").assertIsOff()

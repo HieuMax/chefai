@@ -29,4 +29,12 @@ object Dimensions {
     val contentMaxWidth = 560.dp
     /** Max width for two-pane layouts on Expanded windows. */
     val twoPaneMaxWidth = 1040.dp
+
+    /** Max width for multi-column browsing content (Home recipe grid) on Expanded windows. */
+    val browseContentMaxWidth = 1040.dp
+
+    // Recipe cards (COMPONENT_GUIDELINE §7). One image ratio everywhere so cards stay consistent.
+    const val recipeImageAspectRatio = 4f / 3f
+    val featuredRecipeCardWidth = 260.dp
+    val skeletonTextHeight = 14.dp
 }
