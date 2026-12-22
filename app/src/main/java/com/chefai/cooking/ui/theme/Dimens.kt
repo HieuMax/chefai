@@ -36,5 +36,7 @@ object Dimensions {
     // Recipe cards (COMPONENT_GUIDELINE §7). One image ratio everywhere so cards stay consistent.
     const val recipeImageAspectRatio = 4f / 3f
     val featuredRecipeCardWidth = 260.dp
+    /** Recipe cards in Discover collection carousels: narrower, so more of the row is visible. */
+    val collectionRecipeCardWidth = 200.dp
     val skeletonTextHeight = 14.dp
 }

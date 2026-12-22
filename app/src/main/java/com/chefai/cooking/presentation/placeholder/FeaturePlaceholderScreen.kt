@@ -26,7 +26,7 @@ import com.chefai.cooking.ui.theme.Dimensions
 import com.chefai.cooking.ui.theme.Spacing
 
 /**
- * Stand-in for destinations specified in later features (Discover, Saved, Profile, Search,
+ * Stand-in for destinations specified in later features (Saved, Profile, Search,
  * AI Generator, Recipe Detail), so Home's navigation can be wired and tested now.
  * Each is replaced by its feature's real screen.
  */

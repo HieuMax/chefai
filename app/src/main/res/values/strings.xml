@@ -74,15 +74,17 @@
     <string name="nav_saved">Saved</string>
     <string name="nav_profile">Profile</string>
 
+    <!-- Shared entry points (Home, Discover) -->
+    <string name="search_entry_placeholder">Search recipes, ingredients…</string>
+    <string name="ai_generator_cta">Generate Recipe</string>
+
     <!-- Home -->
     <string name="home_greeting_morning">Good morning!</string>
     <string name="home_greeting_afternoon">Good afternoon!</string>
     <string name="home_greeting_evening">Good evening!</string>
     <string name="home_subtitle">What would you like to cook today?</string>
-    <string name="home_search_placeholder">Search recipes, ingredients…</string>
     <string name="home_ai_title">Create with AI</string>
     <string name="home_ai_description">Turn your ingredients and cravings into delicious recipes.</string>
-    <string name="home_ai_cta">Generate Recipe</string>
     <string name="home_featured_title">Featured Recipes</string>
     <string name="home_recommended_title">Recommended for You</string>
     <string name="home_recommended_none">No recommendations match your dietary preferences yet.</string>
@@ -91,6 +93,46 @@
     <string name="home_empty_description">Recipes are currently unavailable. Please check back soon.</string>
     <string name="home_error_title">We couldn\'t load recipes</string>
     <string name="home_error_description">Something went wrong. Please try again.</string>
+
+    <!-- Discover -->
+    <string name="discover_title">Discover</string>
+    <string name="discover_subtitle">Explore delicious ideas for your next meal.</string>
+    <string name="discover_categories_title">Categories</string>
+    <string name="discover_ai_title">Not sure what to cook?</string>
+    <string name="discover_ai_description">Let AI create a recipe based on your ingredients and preferences.</string>
+    <string name="discover_see_all">See all</string>
+    <string name="discover_see_all_description">See all %1$s</string>
+    <string name="discover_loading_categories">Loading categories</string>
+    <string name="discover_loading_collections">Loading collections</string>
+    <string name="discover_empty_title">Nothing to discover yet</string>
+    <string name="discover_empty_description">Recipes are currently unavailable. Please check back soon.</string>
+    <string name="discover_error_title">We couldn\'t load Discover</string>
+    <string name="discover_categories_error">We couldn\'t load categories</string>
+    <string name="discover_collections_error">We couldn\'t load collections</string>
+    <string name="discover_error_description">Something went wrong. Please try again.</string>
+
+    <!-- Recipe categories (F03) -->
+    <string name="category_breakfast">Breakfast</string>
+    <string name="category_lunch">Lunch</string>
+    <string name="category_dinner">Dinner</string>
+    <string name="category_dessert">Desserts</string>
+    <string name="category_snack">Snacks</string>
+    <string name="category_drink">Drinks</string>
+
+    <!-- Curated collections (F03) -->
+    <string name="collection_quick_and_easy_title">Quick &amp; Easy Meals</string>
+    <string name="collection_quick_and_easy_description">Ready in %1$d minutes or less.</string>
+    <string name="collection_healthy_title">Healthy Choices</string>
+    <string name="collection_healthy_description">Wholesome dishes full of vegetables, legumes and fish.</string>
+    <string name="collection_high_protein_title">High Protein</string>
+    <string name="collection_high_protein_description">Protein-packed meals to keep you going.</string>
+
+    <!-- Recipe listing (category / collection) -->
+    <string name="browse_loading">Loading recipes</string>
+    <string name="browse_empty_title">No recipes here yet</string>
+    <string name="browse_empty_description">We\'re adding more recipes soon. Try another category.</string>
+    <string name="browse_error_title">We couldn\'t load recipes</string>
+    <string name="browse_error_description">Something went wrong. Please try again.</string>
 
     <!-- Recipe -->
     <string name="recipe_time_minutes">%1$d min</string>
