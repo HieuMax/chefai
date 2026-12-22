@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from docs/design/assets/icons/budget-friendly.svg. Do not edit paths by hand. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M4 9.5h16l-1.5 9h-13L4 9.5Z"
+        android:strokeColor="#FF243D32"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M7 9.5a5 5 0 0 1 10 0"
+        android:strokeColor="#FF243D32"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M12 11v5m2-4.2c-.4-.6-1-.8-2-.8-1.1 0-1.8.5-1.8 1.2 0 1.8 3.6.8 3.6 2.5 0 .7-.7 1.2-1.8 1.2-1 0-1.7-.3-2.1-.9"
+        android:strokeColor="#FF243D32"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

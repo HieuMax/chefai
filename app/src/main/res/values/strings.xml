@@ -1,0 +1,74 @@
+<resources>
+    <string name="app_name">ChefAI</string>
+
+    <!-- Common -->
+    <string name="action_back">Back</string>
+    <string name="action_continue">Continue</string>
+    <string name="action_skip">Skip</string>
+    <string name="action_retry">Try again</string>
+
+    <!-- Startup -->
+    <string name="startup_error">We couldn\'t load your settings.</string>
+
+    <!-- Onboarding: Welcome -->
+    <string name="welcome_brand_prefix">Chef</string>
+    <string name="welcome_brand_suffix">AI</string>
+    <string name="welcome_tagline">Your Personal AI Chef</string>
+    <string name="welcome_description">Discover, create and cook delicious meals with the power of AI.</string>
+    <string name="welcome_get_started">Get Started</string>
+    <string name="welcome_logo_description">ChefAI logo</string>
+
+    <!-- Onboarding: Feature introduction -->
+    <string name="intro_title">Your AI Cooking Companion</string>
+    <string name="intro_description">Get personalized recipes, scan ingredients and more.</string>
+    <string name="intro_recipe_generator_title">AI Recipe Generator</string>
+    <string name="intro_recipe_generator_description">Turn ingredients into amazing meals.</string>
+    <string name="intro_ingredient_scanner_title">AI Ingredient Scanner</string>
+    <string name="intro_ingredient_scanner_description">Identify ingredients with your camera.</string>
+    <string name="intro_cooking_assistant_title">AI Cooking Assistant</string>
+    <string name="intro_cooking_assistant_description">Get step-by-step help.</string>
+    <string name="intro_page_indicator">Page %1$d of %2$d</string>
+
+    <!-- Onboarding: progress -->
+    <string name="onboarding_step_progress">%1$d/%2$d</string>
+    <string name="onboarding_step_progress_description">Step %1$d of %2$d</string>
+
+    <!-- Onboarding: Dietary preferences -->
+    <string name="dietary_title">What are your dietary preferences?</string>
+    <string name="dietary_description">Help us recommend better recipes.</string>
+    <string name="dietary_no_restrictions">No restrictions</string>
+    <string name="dietary_vegetarian">Vegetarian</string>
+    <string name="dietary_vegan">Vegan</string>
+    <string name="dietary_gluten_free">Gluten-free</string>
+    <string name="dietary_dairy_free">Dairy-free</string>
+
+    <!-- Onboarding: Cooking goals -->
+    <string name="goals_title">What are your cooking goals?</string>
+    <string name="goals_description">Tell us what you\'re looking for.</string>
+    <string name="goal_healthy_eating">Healthy eating</string>
+    <string name="goal_high_protein">High protein</string>
+    <string name="goal_budget_friendly">Budget-friendly meals</string>
+    <string name="goal_quick_and_easy">Quick &amp; easy meals</string>
+    <string name="goal_meal_variety">Meal variety</string>
+
+    <!-- Onboarding: Cooking experience -->
+    <string name="experience_title">Your cooking experience?</string>
+    <string name="experience_description">Just to personalize your experience.</string>
+    <string name="experience_beginner">Beginner</string>
+    <string name="experience_beginner_description">I\'m just starting.</string>
+    <string name="experience_intermediate">Intermediate</string>
+    <string name="experience_intermediate_description">I cook sometimes.</string>
+    <string name="experience_advanced">Advanced</string>
+    <string name="experience_advanced_description">I love cooking.</string>
+
+    <!-- Onboarding: Completion -->
+    <string name="completion_title">You\'re all set!</string>
+    <string name="completion_description">Let\'s start your delicious cooking journey with ChefAI!</string>
+    <string name="completion_start_cooking">Start Cooking</string>
+    <string name="completion_saving">Saving your preferences</string>
+    <string name="completion_error">We couldn\'t save your preferences. Please try again.</string>
+
+    <!-- Home (placeholder until F02) -->
+    <string name="home_placeholder_title">Home</string>
+    <string name="home_placeholder_description">Home is built in F02.</string>
+</resources>

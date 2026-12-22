@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Window background before Compose draws; matches the Background token in UI_SPEC §2.1. -->
+    <color name="chefai_background">#FFFAF9F6</color>
+</resources>

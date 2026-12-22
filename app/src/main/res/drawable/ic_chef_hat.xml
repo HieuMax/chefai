@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from docs/design/assets/icons/chef-hat.svg. Do not edit paths by hand. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M6.2 11.2a4.2 4.2 0 1 1 2.1-7.8A5.2 5.2 0 0 1 17.8 6a3.5 3.5 0 0 1 .2 7H6.2Z"
+        android:strokeColor="#FF243D32"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M6.5 13v5.2h11V13M8.5 18.2v2h7v-2"
+        android:strokeColor="#FF243D32"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M8 14.8h8"
+        android:strokeColor="#FF243D32"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from docs/design/assets/icons/vegan.svg. Do not edit paths by hand. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M20 4c-8.7.1-14 3.2-14 8.5A5.5 5.5 0 0 0 11.5 18C16.8 18 19.9 12.7 20 4Z"
+        android:strokeColor="#FF243D32"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M3 21c2.8-5.8 6.4-9.2 12-12"
+        android:strokeColor="#FF243D32"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

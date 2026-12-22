@@ -1,0 +1,41 @@
+package com.chefai.cooking.base.presentation.navigation
+
+import androidx.navigation.NavHostController
+import javax.inject.Inject
+import javax.inject.Singleton
+
+/**
+ * App-wide handle on MainActivity's NavController, so navigation rules live in one place.
+ * The controller belongs to one activity instance: it is set when the NavHost is composed and
+ * cleared when that composition leaves.
+ */
+@Singleton
+class Navigator @Inject constructor() {
+
+    private var navController: NavHostController? = null
+
+    fun setNav(navController: NavHostController) {
+        this.navController = navController
+    }
+
+    /** Drops [navController] when its activity's composition goes away; a newer one is kept. */
+    fun clearNav(navController: NavHostController) {
+        if (this.navController === navController) this.navController = null
+    }
+
+    fun navigate(route: AppRoute) {
+        val navController = navController ?: return
+        navController.navigate(route) {
+            launchSingleTop = true
+            when (route) {
+                // Home becomes the root: onboarding can never be reached again with Back.
+                is Home -> popUpTo(0) { inclusive = true }
+                else -> Unit
+            }
+        }
+    }
+
+    fun back() {
+        navController?.popBackStack()
+    }
+}
