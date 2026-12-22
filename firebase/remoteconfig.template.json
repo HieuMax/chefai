@@ -1,0 +1,14 @@
+{
+  "parameters": {
+    "rewarded_ads_enabled": {
+      "defaultValue": { "value": "true" },
+      "valueType": "BOOLEAN",
+      "description": "Shows the watch-an-ad option when AI credits run low."
+    },
+    "paywall_default_plan": {
+      "defaultValue": { "value": "yearly" },
+      "valueType": "STRING",
+      "description": "Plan preselected on the paywall: monthly or yearly. Intended for A/B tests."
+    }
+  }
+}

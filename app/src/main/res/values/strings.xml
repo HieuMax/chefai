@@ -140,9 +140,164 @@
     <string name="recipe_difficulty_medium">Medium</string>
     <string name="recipe_difficulty_hard">Hard</string>
 
-    <!-- Destinations not built yet -->
-    <string name="placeholder_description">This screen is coming in a later update.</string>
-    <string name="placeholder_search_title">Search</string>
-    <string name="placeholder_generator_title">AI Recipe Generator</string>
-    <string name="placeholder_recipe_detail_title">Recipe Details</string>
+    <!-- Common actions -->
+    <string name="action_add">Add</string>
+    <string name="action_save">Save</string>
+    <string name="action_not_now">Not now</string>
+
+    <!-- Shared errors -->
+    <string name="error_offline">We can\'t reach ChefAI. Check your connection and try again.</string>
+    <string name="error_service">ChefAI is having trouble right now. Please try again in a moment.</string>
+    <string name="error_invalid_input">We couldn\'t work with that. Check your ingredients or photo and try again.</string>
+    <string name="error_quota">You\'ve used today\'s AI credits.</string>
+    <string name="error_fair_use">You\'ve reached today\'s fair-use limit. Your Premium plan is still active.</string>
+    <string name="error_reward_limit">You\'ve earned all the ad rewards available today.</string>
+    <string name="error_purchase_invalid">We couldn\'t confirm this subscription. You have not been given Premium access.</string>
+    <string name="error_purchase_other_account">This subscription belongs to another ChefAI account.</string>
+
+    <!-- AI credits and rewarded ads (F15, F16) -->
+    <string name="credits_remaining">%1$d of %2$d AI credits left today</string>
+    <string name="credits_reset">Credits reset at %1$s.</string>
+    <string name="credits_get_more">Get more</string>
+    <string name="credits_offer_title">Need more AI credits?</string>
+    <string name="credits_offer_description">You have %1$d left. Credits reset at %2$s.</string>
+    <plurals name="credits_watch_ad">
+        <item quantity="one">Watch a video for %1$d credit</item>
+        <item quantity="other">Watch a video for %1$d credits</item>
+    </plurals>
+    <plurals name="credits_ads_left">
+        <item quantity="one">%1$d video reward left today</item>
+        <item quantity="other">%1$d video rewards left today</item>
+    </plurals>
+    <string name="credits_ad_loading">Loading video</string>
+    <string name="credits_upgrade">Upgrade to Premium</string>
+    <string name="reward_granted">Reward received! Your credits have been updated.</string>
+    <string name="reward_pending">Your reward is being confirmed. Your credits will update shortly.</string>
+    <string name="reward_dismissed">The video was closed early, so no credits were added.</string>
+    <string name="reward_unavailable">No video is available right now. Please try again later.</string>
+
+    <!-- Search (F04) -->
+    <string name="search_title">Search</string>
+    <string name="search_placeholder">Search recipes</string>
+    <string name="search_clear">Clear search</string>
+    <string name="search_show_filters">Filters</string>
+    <string name="search_hide_filters">Hide filters</string>
+    <string name="search_clear_filters">Clear filters</string>
+    <string name="search_empty_title">No recipes found</string>
+    <string name="search_empty_description">Try another word or change your filters.</string>
+    <string name="filter_time">Cooking time</string>
+    <string name="filter_max_minutes">Up to %1$d min</string>
+    <string name="filter_difficulty">Difficulty</string>
+    <string name="filter_diet">Diet</string>
+
+    <!-- Recipe Detail and AI result (F05, F09) -->
+    <string name="detail_title">Recipe</string>
+    <string name="detail_ai_title">Your AI recipe</string>
+    <string name="detail_ai_label">Made by AI · Check allergens and cooking temperatures</string>
+    <string name="detail_loading">Loading recipe</string>
+    <string name="detail_error_title">We couldn\'t load this recipe</string>
+    <string name="detail_save">Save recipe</string>
+    <string name="detail_unsave">Remove from saved</string>
+    <string name="detail_save_error">We couldn\'t update your saved recipes. Please try again.</string>
+    <string name="detail_ingredients">Ingredients</string>
+    <string name="detail_instructions">Instructions</string>
+    <string name="detail_start_cooking">Start Cooking</string>
+    <string name="detail_ask_assistant">Ask the AI chef</string>
+    <string name="detail_generate_another">Generate another recipe</string>
+    <plurals name="detail_servings">
+        <item quantity="one">%1$d serving</item>
+        <item quantity="other">%1$d servings</item>
+    </plurals>
+
+    <!-- Cooking Mode (F06) -->
+    <string name="cooking_title">Cooking Mode</string>
+    <string name="cooking_step">Step %1$d of %2$d</string>
+    <string name="cooking_previous">Previous</string>
+    <string name="cooking_next">Next</string>
+    <string name="cooking_finish">Finish</string>
+    <string name="cooking_done_title">You\'re all done!</string>
+    <string name="cooking_done_description">Your dish is ready. Enjoy your meal!</string>
+    <string name="cooking_back_to_recipe">Back to recipe</string>
+
+    <!-- Saved (F07) -->
+    <string name="saved_empty_title">No saved recipes yet</string>
+    <string name="saved_empty_description">Save recipes you love and they\'ll appear here.</string>
+    <string name="saved_explore">Explore Recipes</string>
+
+    <!-- AI Recipe Generator (F08) -->
+    <string name="generator_title">AI Recipe Generator</string>
+    <string name="generator_ingredients_title">What ingredients do you have?</string>
+    <string name="generator_ingredients_hint">e.g. chicken, garlic, rice</string>
+    <string name="generator_scan">Scan ingredients with AI</string>
+    <string name="generator_cuisine">Cuisine</string>
+    <string name="generator_servings">Servings</string>
+    <string name="generator_instructions">Anything else? (optional)</string>
+    <string name="generator_generating">Creating your recipe. This can take a few seconds…</string>
+    <string name="ingredient_remove">Remove %1$s</string>
+
+    <!-- Ingredient Scanner (F10) -->
+    <string name="scanner_title">Ingredient Scanner</string>
+    <string name="scanner_description">Take or choose a photo of your ingredients. It is sent to our AI service only to identify them.</string>
+    <string name="scanner_photo">Selected photo</string>
+    <string name="scanner_camera">Take photo</string>
+    <string name="scanner_gallery">Choose photo</string>
+    <string name="scanner_no_camera">No camera app was found. Choose a photo instead.</string>
+    <string name="scanner_identify">Identify Ingredients</string>
+    <string name="scanner_identifying">Identifying ingredients</string>
+    <string name="scanner_results">Check the list before using it</string>
+    <string name="scanner_empty">No ingredients found. Add them yourself or try another photo.</string>
+    <string name="scanner_uncertain">Not sure about: %1$s</string>
+    <string name="scanner_add_missing">Add a missing ingredient</string>
+    <string name="scanner_use">Use Ingredients</string>
+
+    <!-- Cooking Assistant (F11) -->
+    <string name="assistant_title">Cooking Assistant</string>
+    <string name="assistant_context">Talking about: %1$s</string>
+    <string name="assistant_empty_title">Need help with this recipe?</string>
+    <string name="assistant_empty_description">Ask about ingredients, substitutions, techniques or any step.</string>
+    <string name="assistant_hint">Ask a question</string>
+    <string name="assistant_send">Send</string>
+    <string name="assistant_answering">The assistant is answering</string>
+
+    <!-- Paywall (F15) -->
+    <string name="paywall_title">ChefAI Premium</string>
+    <string name="paywall_headline">Cook more with AI</string>
+    <string name="paywall_benefit_credits">Many more AI credits every day (fair-use limits apply)</string>
+    <string name="paywall_benefit_tools">Use them for recipes, ingredient scans and the AI chef</string>
+    <string name="paywall_benefit_ads">No need to watch videos for credits</string>
+    <string name="paywall_test_store">Test store: purchases are simulated and nothing is charged.</string>
+    <string name="paywall_subscribe">Subscribe Now</string>
+    <string name="paywall_processing">Confirming your subscription</string>
+    <string name="paywall_terms">%1$s. Renews automatically until cancelled. You can cancel at any time in Google Play.</string>
+    <string name="paywall_restore">Restore purchases</string>
+    <string name="paywall_pending">Your payment is pending. Premium starts as soon as Google Play confirms it.</string>
+    <string name="paywall_nothing_to_restore">We found no active subscription to restore.</string>
+    <string name="paywall_active_title">You\'re Premium!</string>
+    <string name="paywall_active_description">You have %1$d AI credits left today.</string>
+    <string name="plan_free">Free</string>
+    <string name="plan_premium">Premium</string>
+    <string name="plan_monthly">Monthly</string>
+    <string name="plan_yearly">Yearly</string>
+    <string name="plan_price_monthly">%1$s per month</string>
+    <string name="plan_price_yearly">%1$s per year</string>
+    <string name="plan_saving">Save %1$d%% compared with monthly</string>
+    <string name="subscription_renews">Renews on %1$s</string>
+    <string name="subscription_ends">Ends on %1$s</string>
+
+    <!-- Profile (F12, F13) -->
+    <string name="profile_account">Account</string>
+    <string name="profile_guest">You\'re using ChefAI as a guest. Sign in to keep your saved recipes and preferences on all your devices.</string>
+    <string name="profile_guest_no_sign_in">You\'re using ChefAI as a guest. Your recipes are saved on this device.</string>
+    <string name="profile_sign_in">Continue with Google</string>
+    <string name="profile_signing_in">Signing in</string>
+    <string name="profile_sign_out">Sign out</string>
+    <string name="profile_synced">Saved recipes and preferences sync to this account.</string>
+    <string name="profile_plan">Plan and AI credits</string>
+    <string name="profile_plan_unavailable">We can\'t load your plan right now.</string>
+    <string name="profile_manage_subscription">Manage subscription</string>
+    <string name="profile_preferences">Cooking preferences</string>
+    <string name="profile_no_preferences">No preferences set.</string>
+    <string name="profile_edit_preferences">Edit preferences</string>
+    <string name="profile_version">ChefAI %1$s</string>
 </resources>
+

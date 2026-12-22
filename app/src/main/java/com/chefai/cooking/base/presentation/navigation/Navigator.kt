@@ -51,4 +51,15 @@ class Navigator @Inject constructor() {
     fun back() {
         navController?.popBackStack()
     }
+
+    /** Returns to the previous screen and leaves [value] in its saved state under [key]. */
+    fun backWithResult(key: String, value: ArrayList<String>) {
+        navController?.previousBackStackEntry?.savedStateHandle?.set(key, value)
+        back()
+    }
+
+    /** From an AI recipe back to the form it came from, or to a new form (e.g. opened from Saved). */
+    fun returnToGenerator() {
+        if (navController?.popBackStack(RecipeGenerator, inclusive = false) != true) navigate(RecipeGenerator)
+    }
 }

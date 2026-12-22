@@ -29,23 +29,23 @@ data object Home : AppRoute
 @Serializable
 data object Discover : AppRoute
 
-/** Top-level tab; placeholder until F08. */
+/** F07 Saved recipes: top-level tab. */
 @Serializable
 data object Saved : AppRoute
 
-/** Top-level tab; placeholder until F14. */
+/** F13 Profile: top-level tab. */
 @Serializable
 data object Profile : AppRoute
 
-/** Opened from the Home and Discover search entries; placeholder until F04. */
+/** F04 Search, opened from the Home and Discover search entries. */
 @Serializable
 data object Search : AppRoute
 
-/** Opened from the Home and Discover AI CTAs; placeholder until F06. */
+/** F08 AI Recipe Generator, opened from the Home and Discover AI CTAs. */
 @Serializable
 data object RecipeGenerator : AppRoute
 
-/** Recipe Detail for [recipeId] (the Recipe Detail navigation contract); placeholder until F05. */
+/** F05 Recipe Detail for [recipeId]; also shows AI-generated recipes (F09). */
 @Serializable
 data class RecipeDetail(val recipeId: String) : AppRoute
 
@@ -56,3 +56,23 @@ data class CategoryRecipes(val categoryId: String) : AppRoute
 /** F03 full listing of one curated collection ("See all"); [collectionId] is a RecipeCollection id. */
 @Serializable
 data class CollectionRecipes(val collectionId: String) : AppRoute
+
+/** F06 Cooking Mode. */
+@Serializable
+data class CookingMode(val recipeId: String) : AppRoute
+
+/** F10 Ingredient Scanner; returns the confirmed ingredients to [RecipeGenerator]. */
+@Serializable
+data object IngredientScanner : AppRoute
+
+/** F11 Cooking Assistant. [step] is the 1-based cooking step, or 0 outside Cooking Mode. */
+@Serializable
+data class CookingAssistant(val recipeId: String, val step: Int = 0) : AppRoute
+
+/** F15 Paywall. [source] is the entry point, for analytics. */
+@Serializable
+data class Paywall(val source: String) : AppRoute
+
+/** F13 editing of the preferences collected by onboarding. */
+@Serializable
+data object EditPreferences : AppRoute

@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // F14: a user reads and writes only their own profile and favorites.
+    match /users/{uid} {
+      allow read, write: if isOwner(uid);
+
+      match /favorites/{recipeId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && request.resource.data.keys().hasOnly(['recipe', 'savedAt'])
+          && request.resource.data.recipe is string
+          && request.resource.data.recipe.size() < 60000;
+      }
+    }
+
+    // ai_accounts and purchases (entitlement, credits) are written by the backend's service
+    // account only. No rule matches them, so every client request is denied.
+
+    function isOwner(uid) {
+      return request.auth != null
+        && request.auth.uid == uid
+        && request.auth.token.firebase.sign_in_provider != 'anonymous';
+    }
+  }
+}

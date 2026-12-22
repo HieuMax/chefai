@@ -35,7 +35,7 @@ import com.chefai.cooking.ui.theme.Spacing
 
 /**
  * Shared recipe card (COMPONENT_GUIDELINE §7): image, name and metadata. The whole card is one
- * button announced by the recipe name and metadata. A favorite action comes with F08.
+ * button announced by the recipe name and metadata.
  */
 @Composable
 fun RecipeCard(
@@ -109,10 +109,10 @@ fun RecipeDifficulty.labelRes(): Int = when (this) {
  * loading, on error and when there is no image, so the layout never shifts (UI_SPEC §12).
  */
 @Composable
-private fun RecipeImage(imageUrl: String?) {
+fun RecipeImage(imageUrl: String?, modifier: Modifier = Modifier) {
     Box(
         contentAlignment = Alignment.Center,
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .aspectRatio(Dimensions.recipeImageAspectRatio)
             .background(ChefAiTheme.extendedColors.accentContainer),
